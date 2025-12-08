@@ -1,0 +1,7 @@
+
+const usuarios = [
+    {id:1, nombre:"juan", rol:"admin",email:"juan@gmail.com", password: bcrypt.hashSync("1234",10)},// hasheo de la contraseña "1234" y el numero 10 es la cantidad de rondas de salting
+    {id:2, nombre:"maria", rol:"user", email:"maria@gmail.com",password: bcrypt.hashSync("1111",10)},
+    {id:3, nombre:"pedro", rol:"user", email:"pedro@gmail.com",  password: bcrypt.hashSync("2222",10)},
+    {id:4, nombre:"lucia", rol:"admin",email:"lucia@gmail.com", password: bcrypt.hashSync("3333",10)},
+]
