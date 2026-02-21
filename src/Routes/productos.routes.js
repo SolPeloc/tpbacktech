@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { obtenerProductos,obtenerProductoPorId, crearProducto, editarProducto, eliminarProducto, reemplazarProducto } from "../Controllers/productos.controller.js";
+import { obtenerProductos,obtenerProductoPorId, crearProducto, reemplazarProducto, eliminarProductoPorId, editarProductoPorId } from "../Controllers/productos.controller.js";
+import { checkeoAdmin, verifToken } from "../Middleware/auth.js";
 
 const router = Router()
 
@@ -7,11 +8,11 @@ router.get("/", obtenerProductos )
 
 router.get("/:id", obtenerProductoPorId)
 
-router.post("/", crearProducto)
-router.put("/:id", reemplazarProducto)
+router.post("/", verifToken, checkeoAdmin, crearProducto)
+router.put("/:id", verifToken, checkeoAdmin, reemplazarProducto)
 
-router.patch("/:id", editarProducto)
+router.patch("/:id", verifToken, checkeoAdmin, editarProductoPorId)
 
-router.delete("/:id",eliminarProducto)
+router.delete("/:id",verifToken, checkeoAdmin, eliminarProductoPorId)
 
 export default router
